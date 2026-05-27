@@ -1,0 +1,28 @@
+{
+  "case_id": "facing.FB_brunch",
+  "kind": "threeperson",
+  "n_dense_frames": 16,
+  "n_faces_total": 35,
+  "n_faces_used": 35,
+  "faces_per_frame_mean": 2.1875,
+  "faces_per_frame_expected": 3,
+  "frames_with_expected_count": 3,
+  "frames_ge_expected": 3,
+  "n_frames": 16,
+  "keep_largest": true,
+  "within_identity_stability": {
+    "0": 0.687,
+    "1": 0.7499,
+    "2": 0.722
+  },
+  "within_identity_mean": 0.7196456908351845,
+  "between_identity_cos_mean": 0.07526647547880809,
+  "between_identity_cos_max": 0.10973438620567322,
+  "cluster_sizes": {
+    "0": 16,
+    "1": 16,
+    "2": 3
+  },
+  "frames_with_distinct_assignment": 16,
+  "individuation_verdict": "OK separation (0.08)"
+}

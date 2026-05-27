@@ -1,0 +1,27 @@
+{
+  "case_id": "drift.S1_redhead_anchor",
+  "kind": "single",
+  "n_dense_frames": 16,
+  "face_detect_rate": 1.0,
+  "intra_clip_stability": 0.887524331609408,
+  "intra_clip_stability_std": 0.04012901080155761,
+  "n_pairs": 120,
+  "yaw_series": [
+    1.1,
+    1.1,
+    1.1,
+    2.0,
+    2.4,
+    1.4,
+    0.6,
+    -0.5,
+    -2.7,
+    -4.0,
+    -4.6,
+    -4.7,
+    -4.8,
+    -4.4,
+    -3.7,
+    -2.8
+  ]
+}

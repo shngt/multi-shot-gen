@@ -1,0 +1,32 @@
+# Upstream model clones — re-clone on the new machine and apply patches/
+Wan2.2/
+HoloCine/
+
+# Model weights (re-download via download_weights.py)
+**/weights/
+**/checkpoints/
+
+# Generated clips and per-clip frame samples (re-generate by re-running the matrix)
+*.mp4
+**/frames/
+**/frames_dense/
+
+# Run-time artifacts
+*.log
+*.done
+*.out
+slurm-*.out
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+*.swp
+
+# Caches
+.insightface/

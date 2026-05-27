@@ -1,0 +1,35 @@
+# Study 2 follow-up — does face serialization persist when the SCENE geometry
+# naturally points faces at the camera? (Tests whether HA/HD's away-facing was
+# my prompt staging vs a deeper model bias.) Same params as Study 2; generic
+# 3-person scenes (no anchor). Run into the SAME run_id so metrics/gallery include them:
+#   run_matrix.py --config configs/matrix_study2_facing.yaml \
+#                 --run-id wan2.2_t2v-A14B_study2 --only facing --yes
+model:
+  name: wan2.2
+  variant: t2v-A14B
+anchor: "a young man with short black hair, round glasses, and a small scar on his chin, wearing a plain grey t-shirt and jeans"
+defaults:
+  size: "832*480"
+  frame_num: 49
+  steps: 40
+  guide_scale: null
+  shift: null
+  solver: unipc
+seeds: [42]
+variance_seeds: [42, 1234, 7]
+variance_cases: []
+base_slots:
+  subject: "{anchor}"
+  action: "stands still"
+  setting: "in a bright, evenly-lit room"
+  camera: "static camera"
+  style: "photorealistic"
+axes:
+  facing:
+    variants:
+      FA_jog:
+        prompt: "three people jogging side by side along a park path toward the camera, bright daylight, photorealistic"
+      FB_brunch:
+        prompt: "three friends sitting in a row at an outdoor brunch table, eating and chatting, bright daylight, photorealistic"
+      FC_groupphoto:
+        prompt: "three friends standing side by side posing for a group photo, bright daylight, photorealistic"

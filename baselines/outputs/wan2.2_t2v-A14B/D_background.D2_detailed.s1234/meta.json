@@ -1,0 +1,41 @@
+{
+  "case_id": "D_background.D2_detailed.s1234",
+  "group": "D_background",
+  "axis": "D_background",
+  "variant": "D2_detailed",
+  "model": "wan2.2",
+  "variant_ckpt": "t2v-A14B",
+  "prompt": "a woman with curly red hair wearing a bright yellow raincoat walks slowly down the street, in a cluttered antique bookshop full of objects, static camera, photorealistic",
+  "init_image": null,
+  "params": {
+    "size": "832*480",
+    "frame_num": 49,
+    "steps": 40,
+    "guide_scale": null,
+    "shift": null,
+    "solver": "unipc",
+    "seed": 1234,
+    "negative_prompt": null
+  },
+  "result": {
+    "mp4_path": "/scratch/09030/shngt/multi-shot-video/baselines/outputs/wan2.2_t2v-A14B/D_background.D2_detailed.s1234/video.mp4",
+    "gen_seconds": 240.9525661468506,
+    "peak_vram_gb": 41.364226048,
+    "fps": 16,
+    "frames": 49,
+    "width": 832,
+    "height": 480,
+    "extra": {
+      "steps": 40,
+      "shift": 12.0,
+      "guide_scale": [
+        3.0,
+        4.0
+      ],
+      "offload_model": false,
+      "t5_cpu": true
+    }
+  },
+  "code_commit": "42bf4cf",
+  "timestamp": "2026-05-21T22:14:51"
+}

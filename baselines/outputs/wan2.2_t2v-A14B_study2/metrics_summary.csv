@@ -1,0 +1,4 @@
+case_id,kind,face_detect_rate,intra_clip_stability,ref_fidelity_mean,ref_fidelity_std,ref_fidelity_frontal,ref_fidelity_profile,within_identity_mean,between_identity_cos_mean,faces_per_frame_mean,occlusion_survival_cos,prop_clip_consistency,red_detect_rate
+facing.FA_jog,threeperson,,,,,,,0.4506971876835251,0.40176289280255634,3.0,,,
+facing.FB_brunch,threeperson,,,,,,,0.7196456908351845,0.07526647547880809,2.1875,,,
+facing.FC_groupphoto,threeperson,,,,,,,0.9437289458182123,0.15255509316921234,3.0,,,

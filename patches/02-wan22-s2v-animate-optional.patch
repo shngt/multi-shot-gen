@@ -1,0 +1,27 @@
+diff --git a/wan/__init__.py b/wan/__init__.py
+index c49c77e..070db1d 100644
+--- a/wan/__init__.py
++++ b/wan/__init__.py
+@@ -1,7 +1,18 @@
+ # Copyright 2024-2025 The Alibaba Wan Team Authors. All rights reserved.
+ from . import configs, distributed, modules
+ from .image2video import WanI2V
+-from .speech2video import WanS2V
+ from .text2video import WanT2V
+ from .textimage2video import WanTI2V
+-from .animate import WanAnimate
+\ No newline at end of file
++
++# S2V and Animate pull in `decord`, whose custom aarch64 build in this env is
++# broken by an ffmpeg lib mismatch (libavfilter.so.7: undefined symbol av_gcd_q).
++# They aren't needed for T2V/I2V/TI2V, so import them lazily/optionally instead
++# of letting a decord failure block the whole package. (Local repo change.)
++try:
++    from .speech2video import WanS2V
++except Exception as _e:  # pragma: no cover - optional dep (decord/ffmpeg)
++    WanS2V = None
++try:
++    from .animate import WanAnimate
++except Exception as _e:  # pragma: no cover - optional dep (decord/ffmpeg)
++    WanAnimate = None
+\ No newline at end of file

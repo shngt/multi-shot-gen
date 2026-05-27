@@ -1,0 +1,37 @@
+{
+  "case_id": "stress.HA_prop_handoff.s1234",
+  "kind": "twoperson_prop",
+  "n_dense_frames": 16,
+  "n_faces_total": 16,
+  "n_faces_used": 16,
+  "faces_per_frame_mean": 1.0,
+  "faces_per_frame_expected": 2,
+  "frames_with_expected_count": 0,
+  "frames_ge_expected": 0,
+  "n_frames": 16,
+  "keep_largest": true,
+  "within_identity_stability": {
+    "0": 0.6637,
+    "1": 0.8138
+  },
+  "within_identity_mean": 0.7387394205187305,
+  "between_identity_cos_mean": 0.6107398867607117,
+  "between_identity_cos_max": 0.6107398867607117,
+  "cluster_sizes": {
+    "0": 4,
+    "1": 12
+  },
+  "frames_with_distinct_assignment": 16,
+  "individuation_verdict": "LOW separation (0.61) \u2014 identities collapsed / swap risk",
+  "prop": {
+    "red_detect_rate": 1.0,
+    "red_frac_mean": 0.0365,
+    "n_frames": 16,
+    "confidence": "low (HSV+CLIP, semi-automatic)",
+    "low_confidence": true,
+    "prop_clip_consistency": 0.6502,
+    "prop_clip_consistency_std": 0.1338,
+    "n_clip_pairs": 120,
+    "contact_sheet": "outputs/wan2.2_t2v-A14B_study2/_review/stress.HA_prop_handoff.s1234_prop_contactsheet.png"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "case_id": "E_camera.E0_static",
+  "group": "E_camera",
+  "axis": "E_camera",
+  "variant": "E0_static",
+  "model": "wan2.2",
+  "variant_ckpt": "t2v-A14B",
+  "prompt": "a woman with curly red hair wearing a bright yellow raincoat walks slowly down the street, at dusk, light rain, static camera, photorealistic",
+  "init_image": null,
+  "params": {
+    "size": "832*480",
+    "frame_num": 49,
+    "steps": 40,
+    "guide_scale": null,
+    "shift": null,
+    "solver": "unipc",
+    "seed": 42,
+    "negative_prompt": null
+  },
+  "result": {
+    "mp4_path": "/scratch/09030/shngt/multi-shot-video/baselines/outputs/wan2.2_t2v-A14B/E_camera.E0_static/video.mp4",
+    "gen_seconds": 240.7528464794159,
+    "peak_vram_gb": 41.364226048,
+    "fps": 16,
+    "frames": 49,
+    "width": 832,
+    "height": 480,
+    "extra": {
+      "steps": 40,
+      "shift": 12.0,
+      "guide_scale": [
+        3.0,
+        4.0
+      ],
+      "offload_model": false,
+      "t5_cpu": true
+    }
+  },
+  "code_commit": "42bf4cf",
+  "timestamp": "2026-05-21T22:26:54"
+}

@@ -1,0 +1,41 @@
+{
+  "case_id": "stress.HB_similar_men.s42",
+  "group": "stress",
+  "axis": "stress",
+  "variant": "HB_similar_men",
+  "model": "wan2.2",
+  "variant_ckpt": "t2v-A14B",
+  "prompt": "two men of similar build with short dark hair, both in plain dark jackets, shake hands in a bright office, both faces visible, static shot, photorealistic",
+  "init_image": null,
+  "params": {
+    "size": "832*480",
+    "frame_num": 49,
+    "steps": 40,
+    "guide_scale": null,
+    "shift": null,
+    "solver": "unipc",
+    "seed": 42,
+    "negative_prompt": null
+  },
+  "result": {
+    "mp4_path": "/scratch/09030/shngt/multi-shot-video/baselines/outputs/wan2.2_t2v-A14B_study2/stress.HB_similar_men.s42/video.mp4",
+    "gen_seconds": 196.7789192199707,
+    "peak_vram_gb": 40.25483264,
+    "fps": 16,
+    "frames": 49,
+    "width": 832,
+    "height": 480,
+    "extra": {
+      "steps": 40,
+      "shift": 12.0,
+      "guide_scale": [
+        3.0,
+        4.0
+      ],
+      "offload_model": false,
+      "t5_cpu": true
+    }
+  },
+  "code_commit": "42bf4cf",
+  "timestamp": "2026-05-22T17:36:49"
+}

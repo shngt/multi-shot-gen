@@ -1,0 +1,17 @@
+diff --git a/wan/modules/model.py b/wan/modules/model.py
+index 6982fa1..b4912f9 100644
+--- a/wan/modules/model.py
++++ b/wan/modules/model.py
+@@ -6,7 +6,11 @@ import torch.nn as nn
+ from diffusers.configuration_utils import ConfigMixin, register_to_config
+ from diffusers.models.modeling_utils import ModelMixin
+ 
+-from .attention import flash_attention
++# Route through the `attention` dispatcher (not `flash_attention` directly) so the
++# model falls back to torch SDPA when flash-attn isn't installed. SDPA is exact
++# (mathematically equiv to flash attn), just slower; all Wan2.2 DiTs use global
++# attention window (-1,-1), which SDPA handles. Install flash-attn for speed.
++from .attention import attention as flash_attention
+ 
+ __all__ = ['WanModel']
+ 

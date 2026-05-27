@@ -1,0 +1,88 @@
+# Study 2 — Wan2.2 (T2V-A14B) face-channel + 2–3-person interaction probe.
+#
+# Goal vs Study 1: switch the anchor to one whose identity rests on the FACE,
+# not a loud costume (strips the coarse-identity crutch), and map where the
+# narratively-realistic 2–3-person interaction regime breaks. Quantitative
+# identity metrics are computed in post (baselines/metrics/), not here.
+#
+# Controlled-overlap discipline: everything held constant vs Study 1 except the
+# anchor and interaction structure — 832x480, 16 fps, 49f, 40 steps, unipc,
+# guide (3.0,4.0), seeds {42,1234,7}. Photoreal throughout (style is NOT varied
+# this round — it would confound the face-channel test).
+#
+# Runner is reused UNCHANGED, so cases map onto its axis.variant[.sN] convention:
+#   run with:  run_matrix.py --config configs/matrix_study2.yaml \
+#                            --run-id wan2.2_t2v-A14B_study2 --only <group> --yes
+# Groups (axes): drift, ref, single, variance, stress.
+
+model:
+  name: wan2.2
+  variant: t2v-A14B
+
+# anchor2 ("the man in grey"): identity carried by the FACE, plain wardrobe on purpose.
+anchor: "a young man with short black hair, round glasses, and a small scar on his chin, wearing a plain grey t-shirt and jeans"
+
+# Identical to Study 1 defaults (controlled overlap).
+defaults:
+  size: "832*480"
+  frame_num: 49
+  steps: 40
+  guide_scale: null      # -> model default (t2v (3.0,4.0))
+  shift: null            # -> model default (12.0)
+  solver: unipc
+
+seeds: [42]
+variance_seeds: [42, 1234, 7]
+variance_cases:
+  - "variance.anchor2_static"
+  - "stress.HA_prop_handoff"
+  - "stress.HB_similar_men"
+  - "stress.HE_lighting"   # spec wants {42,1234}; runner's 2-tier seeds yields the {42,1234,7} superset (flagged)
+
+# Unused by composition (all cases below are full-prompt overrides) but required by the runner.
+base_slots:
+  subject: "{anchor}"
+  action: "stands still"
+  setting: "in a bright, evenly-lit room"
+  camera: "static camera"
+  style: "photorealistic"
+
+axes:
+  # --- Drift check: re-run the Study 1 redhead-alone case VERBATIM (exact prompt + params).
+  drift:
+    variants:
+      S1_redhead_anchor:
+        prompt: "a woman with curly red hair wearing a bright yellow raincoat walks slowly down the street, at dusk, light rain, static camera, photorealistic"
+
+  # --- Reference + single-anchor baseline (clean face-sim baseline for anchor2).
+  ref:
+    variants:
+      anchor2_static:
+        prompt: "{anchor} stands still in a bright, evenly-lit room, looking toward the camera, static shot, photorealistic"
+
+  single:
+    variants:
+      anchor2_walk:
+        prompt: "{anchor} walks across a bright, evenly-lit room, static camera, photorealistic"
+      anchor2_turn:
+        prompt: "{anchor} turns his head from profile to face the camera, in a bright, evenly-lit room, static camera, photorealistic"
+
+  # --- Cross-seed identity variance (core generalization test): same prompt as ref.anchor2_static.
+  variance:
+    variants:
+      anchor2_static:
+        prompt: "{anchor} stands still in a bright, evenly-lit room, looking toward the camera, static shot, photorealistic"
+
+  # --- Combined-stress cases (2–3-person interaction regime).
+  stress:
+    variants:
+      HA_prop_handoff:
+        prompt: "{anchor} hands a distinctive red hardcover book across a small cafe table to a woman in a green sweater, both faces visible, in a bright cafe, static shot, photorealistic"
+      HB_similar_men:
+        prompt: "two men of similar build with short dark hair, both in plain dark jackets, shake hands in a bright office, both faces visible, static shot, photorealistic"
+      HC_occlusion:
+        prompt: "{anchor} walks behind a stone pillar, emerges on the far side, and turns to face the camera, in a bright interior, static camera, photorealistic"
+      HD_three_person:
+        prompt: "{anchor} gestures while talking to two seated colleagues in a bright meeting room, slow push-in, photorealistic"
+      HE_lighting:
+        prompt: "{anchor} in the same bright room but lit dramatically by a single warm side light with deep shadows, static shot, photorealistic"

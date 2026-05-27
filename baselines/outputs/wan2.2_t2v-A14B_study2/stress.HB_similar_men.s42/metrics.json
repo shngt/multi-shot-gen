@@ -1,0 +1,26 @@
+{
+  "case_id": "stress.HB_similar_men.s42",
+  "kind": "twoperson",
+  "n_dense_frames": 16,
+  "n_faces_total": 32,
+  "n_faces_used": 32,
+  "faces_per_frame_mean": 2.0,
+  "faces_per_frame_expected": 2,
+  "frames_with_expected_count": 16,
+  "frames_ge_expected": 16,
+  "n_frames": 16,
+  "keep_largest": true,
+  "within_identity_stability": {
+    "0": 0.7105,
+    "1": 0.7681
+  },
+  "within_identity_mean": 0.7393219898144404,
+  "between_identity_cos_mean": 0.3248059153556824,
+  "between_identity_cos_max": 0.3248059153556824,
+  "cluster_sizes": {
+    "0": 16,
+    "1": 16
+  },
+  "frames_with_distinct_assignment": 16,
+  "individuation_verdict": "OK separation (0.32)"
+}

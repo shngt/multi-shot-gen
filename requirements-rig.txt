@@ -1,0 +1,38 @@
+# Rig dependencies (curated). Install AFTER pip-installing torch/torchvision
+# for your target CUDA — see BOOTSTRAP.md. Versions pinned to match the source
+# env; in particular albucore==0.0.24 (0.1.x triggers a numpy.uint32 KeyError
+# under insightface) and numpy 2.1.2 (rest of the compiled stack is built for
+# numpy 2.x — do NOT downgrade).
+
+# --- Wan2.2 runtime deps (we do NOT use Wan2.2/requirements.txt directly
+#     because it pins numpy<2 and requires flash_attn; the SDPA fallback
+#     patch removes that requirement) ---
+diffusers==0.33.1
+transformers==4.51.3
+tokenizers==0.21.1
+accelerate==1.6.0
+numpy==2.1.2
+scipy==1.15.2
+easydict==1.13
+ftfy
+tqdm
+imageio[ffmpeg]
+imageio-ffmpeg
+opencv-python-headless
+dashscope
+
+# --- Harness extras ---
+pyyaml
+pandas
+
+# --- Identity / quantitative metrics stack ---
+insightface==0.7.3
+onnxruntime==1.23.2
+onnx==1.21.0
+albumentations==2.0.8
+albucore==0.0.24
+open-clip-torch
+scikit-learn
+
+# --- Optional speedups (skip the SDPA-fallback patch if you install flash-attn) ---
+# flash-attn  # x86_64+CUDA: pip install flash-attn --no-build-isolation

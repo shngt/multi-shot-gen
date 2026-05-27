@@ -1,0 +1,109 @@
+# Phase 1 baseline capability matrix for Wan2.2 (model-agnostic schema).
+#
+# Composition: prompts are built from a fixed base case; each axis varies ONE slot
+# so any change in output is attributable to that axis. Special cases (no anchor,
+# multi-subject, combined stress) use a full `prompt:` override instead of slots.
+# The runner records the final composed prompt in every meta.json.
+#
+# Template:  "{subject} {action}, {setting}, {camera}, {style}"
+
+model:
+  name: wan2.2
+  variant: t2v-A14B
+
+anchor: "a woman with curly red hair wearing a bright yellow raincoat"
+
+# Held fixed within an axis sweep; mid setting the model supports.
+defaults:
+  size: "832*480"        # 480p; supported: 480*832,832*480,720*1280,1280*720
+  frame_num: 49          # 4n+1, ~3s @16fps; duration axis overrides this
+  steps: 40              # variant default
+  guide_scale: null      # null -> model default (t2v: (3.0,4.0))
+  shift: null            # null -> model default
+  solver: unipc
+
+# One seed for most cases; the variance subset re-runs with all of these.
+seeds: [42]
+variance_seeds: [42, 1234, 7]
+variance_cases: ["B_count.B1_anchor", "A_motion.A3_high", "D_background.D2_detailed"]
+
+# Default slot values for the fixed base case.
+base_slots:
+  subject: "{anchor}"
+  action: "walks slowly down the street"
+  setting: "at dusk, light rain"
+  camera: "static camera"
+  style: "photorealistic"
+
+# ----------------------------------------------------------------- single-axis
+axes:
+  A_motion:
+    slot: action
+    variants:
+      A0_static:  "stands still, breathing gently"
+      A1_low:     "sways slightly in the wind"
+      A2_medium:  "walks slowly down the street"
+      A3_high:    "runs quickly through the street"
+      A4_extreme: "sprints and leaps over obstacles, fast parkour"
+
+  B_count:
+    # multi-subject reads better as full prompts than slot composition
+    variants:
+      B0_none:   {prompt: "an empty rainy alley at dusk, static camera, photorealistic"}
+      B1_anchor: {subject: "{anchor}"}     # == base subject
+      B2_two:    {prompt: "{anchor} talks with a man in a grey coat on a quiet street at dusk, light rain, static camera, photorealistic"}
+      B3_group:  {prompt: "a small group of five people walking together down a city street at dusk, light rain, static camera, photorealistic"}
+      B4_crowd:  {prompt: "a dense crowd of pedestrians on a busy street at dusk, light rain, static camera, photorealistic"}
+
+  C_action:
+    slot: action
+    variants:
+      C0_motionless: "sits motionless on a bench"
+      C1_simple:     "drinks from a coffee cup"
+      C2_compound:   "sits down, opens a laptop, and begins typing"
+      C3_multistep:  "picks up a book from the table, walks to a shelf, places it, then turns around"
+
+  D_background:
+    slot: setting
+    variants:
+      D0_plain:    "against a seamless plain grey studio backdrop"
+      D1_simple:   "in a sparsely furnished room"
+      D2_detailed: "in a cluttered antique bookshop full of objects"
+      D3_dynamic:  "in a crowded night market with moving people, signs, and traffic"
+
+  E_camera:
+    slot: camera
+    variants:
+      E0_static:   "static camera"
+      E1_pan:      "slow pan from left to right"
+      E2_dolly:    "dolly in toward the subject"
+      E3_tracking: "tracking shot following the subject"
+      E4_orbit:    "orbit / arc around the subject"
+
+  F_style:
+    slot: style
+    variants:
+      F0_photoreal: "photorealistic"
+      F1_cinematic: "cinematic film look, shallow depth of field"
+      F2_anime:     "2D anime style"
+      F3_pixar:     "3D animated, Pixar-like"
+
+# ----------------------------------------------------------------- combined stress
+combined:
+  H1_walk_talk_market: "two people having an animated conversation while walking through a busy moving market, tracking camera, cinematic"
+  H2_square_crowd:     "a crowd in a town square, several people performing different actions simultaneously, camera slowly pans"
+
+# ----------------------------------------------------------------- duration sweep (axis G)
+# Two representative prompts at every supported length + one beyond the trained max (81).
+duration_sweep:
+  prompts:
+    G_low_motion: {from_axis: B_count.B1_anchor}   # low-motion: anchor alone
+    G_high_motion: {from_axis: A_motion.A3_high}   # high-motion: running
+  frame_nums: [17, 33, 49, 65, 81, 121]            # 121 = beyond documented max (trained=81)
+
+# ----------------------------------------------------------------- parameter sub-sweep
+# Only on a small subset (B1, A3). Vary one knob at a time from default.
+param_sweep:
+  cases: ["B_count.B1_anchor", "A_motion.A3_high"]
+  steps: [20, 40, 60]            # default 40
+  guide_scale: [2.0, null, 6.0]  # null = model default (t2v (3.0,4.0)); 2.0/6.0 apply to both experts

@@ -1,0 +1,28 @@
+{
+  "case_id": "stress.HD_three_person",
+  "kind": "threeperson",
+  "n_dense_frames": 16,
+  "n_faces_total": 19,
+  "n_faces_used": 19,
+  "faces_per_frame_mean": 1.1875,
+  "faces_per_frame_expected": 3,
+  "frames_with_expected_count": 0,
+  "frames_ge_expected": 0,
+  "n_frames": 16,
+  "keep_largest": true,
+  "within_identity_stability": {
+    "0": 0.6973,
+    "1": NaN,
+    "2": 0.7299
+  },
+  "within_identity_mean": 0.7136187655230364,
+  "between_identity_cos_mean": 0.09753635401527087,
+  "between_identity_cos_max": 0.20302413403987885,
+  "cluster_sizes": {
+    "0": 16,
+    "1": 1,
+    "2": 2
+  },
+  "frames_with_distinct_assignment": 16,
+  "individuation_verdict": "OK separation (0.10)"
+}

@@ -1,0 +1,41 @@
+{
+  "case_id": "stress.HE_lighting.s42",
+  "group": "stress",
+  "axis": "stress",
+  "variant": "HE_lighting",
+  "model": "wan2.2",
+  "variant_ckpt": "t2v-A14B",
+  "prompt": "a young man with short black hair, round glasses, and a small scar on his chin, wearing a plain grey t-shirt and jeans in the same bright room but lit dramatically by a single warm side light with deep shadows, static shot, photorealistic",
+  "init_image": null,
+  "params": {
+    "size": "832*480",
+    "frame_num": 49,
+    "steps": 40,
+    "guide_scale": null,
+    "shift": null,
+    "solver": "unipc",
+    "seed": 42,
+    "negative_prompt": null
+  },
+  "result": {
+    "mp4_path": "/scratch/09030/shngt/multi-shot-video/baselines/outputs/wan2.2_t2v-A14B_study2/stress.HE_lighting.s42/video.mp4",
+    "gen_seconds": 196.63657331466675,
+    "peak_vram_gb": 39.963328512,
+    "fps": 16,
+    "frames": 49,
+    "width": 832,
+    "height": 480,
+    "extra": {
+      "steps": 40,
+      "shift": 12.0,
+      "guide_scale": [
+        3.0,
+        4.0
+      ],
+      "offload_model": false,
+      "t5_cpu": true
+    }
+  },
+  "code_commit": "42bf4cf",
+  "timestamp": "2026-05-22T17:53:15"
+}

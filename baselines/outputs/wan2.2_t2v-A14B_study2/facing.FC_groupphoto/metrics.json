@@ -1,0 +1,28 @@
+{
+  "case_id": "facing.FC_groupphoto",
+  "kind": "threeperson",
+  "n_dense_frames": 16,
+  "n_faces_total": 48,
+  "n_faces_used": 48,
+  "faces_per_frame_mean": 3.0,
+  "faces_per_frame_expected": 3,
+  "frames_with_expected_count": 16,
+  "frames_ge_expected": 16,
+  "n_frames": 16,
+  "keep_largest": true,
+  "within_identity_stability": {
+    "0": 0.9402,
+    "1": 0.9467,
+    "2": 0.9442
+  },
+  "within_identity_mean": 0.9437289458182123,
+  "between_identity_cos_mean": 0.15255509316921234,
+  "between_identity_cos_max": 0.23703840374946594,
+  "cluster_sizes": {
+    "0": 16,
+    "1": 16,
+    "2": 16
+  },
+  "frames_with_distinct_assignment": 16,
+  "individuation_verdict": "OK separation (0.15)"
+}
